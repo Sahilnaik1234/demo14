@@ -4,3 +4,11 @@ variables:
 
 template_files:
   - "**/*.tmpl"
+
+  # 🔥 THIS IS THE MOST IMPORTANT FIX
+file_name:
+  "*.tmpl": "{{ .Original | trimSuffix \".tmpl\" }}"
+
+# ✅ optional but recommended
+ignore_files:
+  - ".git/**"
